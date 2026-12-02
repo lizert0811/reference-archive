@@ -124,33 +124,33 @@ select{background:var(--bg3);border:1px solid var(--line);border-radius:6px;padd
 /* ---------- 분야 설정 ---------- */
 const CATS=[
  {k:'today',n:'',t:'오늘의 레퍼런스',d:'8개 분야에서 매일 새로 골라 온 자료. 날짜가 바뀌면 목록이 바뀌고, 아래로 내리면 계속 이어집니다.'},
- {k:'branding',n:'01',t:'브랜딩',d:'포스터·로고·패키지·상업 인쇄물 소장품. 국내외 스튜디오 작업은 자동 수집이 불가해 아래 링크로 직접 확인합니다.',
+ {k:'branding',n:'01',t:'브랜딩',d:'Pentagram·COLLINS·PORTO ROCHA·Koto·studio fnt의 작업과 박물관의 포스터·로고·패키지 소장품. 매일 새 작업이 자동으로 추가됩니다.',
   feeds:[['si','poster','CHNDM'],['si','packaging','CHNDM'],['si','trademark','CHNDM'],['vam','poster'],['vam','trade card'],['cma','poster'],['cma','trademark']],
-  links:[['studio fnt','https://studiofnt.com'],['Plus X','https://plus-ex.com'],['Pentagram','https://www.pentagram.com'],['COLLINS','https://www.wearecollins.com'],['PORTO ROCHA','https://portorocha.com'],['Wolff Olins','https://www.wolffolins.com'],['Koto','https://koto.studio'],['Brand New','https://www.underconsideration.com/brandnew/']]},
- {k:'editorial',n:'02',t:'편집 · 타이포그래피',d:'책·활자 견본·표지·타이틀 페이지. 그리드와 위계를 보는 서랍.',
+  links:[['Plus X','https://plus-ex.com'],['Wolff Olins','https://www.wolffolins.com'],['Brand New','https://www.underconsideration.com/brandnew/']]},
+ {k:'editorial',n:'02',t:'편집 · 타이포그래피',d:'It\'s Nice That·Slanted·안그라픽스·워크룸 프레스·일상의실천의 새 작업과 책·활자 견본 소장품. 그리드와 위계를 보는 서랍.',
   feeds:[['vam','book design'],['vam','type specimen'],['si','book cover','CHNDM'],['si','typography','CHNDM'],['cma','book'],['vam','printed book'],['cma','calligraphy']],
-  links:[['안그라픽스','https://agbook.co.kr'],['워크룸 프레스','https://workroompress.kr'],['슬기와 민','http://sulki-min.com'],['일상의실천','https://everyday-practice.com'],['Experimental Jetset','https://www.experimentaljetset.nl'],["It's Nice That",'https://www.itsnicethat.com'],['Aisle One','https://aisleone.net'],['Slanted','https://www.slanted.de']]},
- {k:'nature',n:'03',t:'자연',d:'연구 등급 관찰 사진과 표본. 곤충·식물·균류·연체동물처럼 구조가 드러나는 대상 위주.',
+  links:[['슬기와 민','http://sulki-min.com'],['Experimental Jetset','https://www.experimentaljetset.nl'],['Aisle One','https://aisleone.net']]},
+ {k:'nature',n:'03',t:'자연',d:'연구 등급 관찰 사진과 표본, NASA 위성 사진. 곤충·식물·균류·연체동물처럼 구조가 드러나는 대상 위주.',
   feeds:[['inat','Insecta'],['inat','Plantae'],['inat','Fungi'],['inat','Mollusca'],['inat','Arachnida'],['inat','Aves'],['si','insect','NMNHENTO'],['si','plant','NMNHBOTANY'],['si','shell','NMNHINV'],['wel','botanical illustration']],
-  links:[['Nikon Small World','https://www.nikonsmallworld.com'],['MorphoSource','https://www.morphosource.org'],['Biodiversity Heritage Library','https://www.biodiversitylibrary.org'],['NASA Earth Observatory','https://earthobservatory.nasa.gov'],['미국 자연사박물관','https://www.amnh.org']]},
+  links:[['Nikon Small World','https://www.nikonsmallworld.com'],['MorphoSource','https://www.morphosource.org'],['Biodiversity Heritage Library','https://www.biodiversitylibrary.org'],['미국 자연사박물관','https://www.amnh.org']]},
  {k:'human',n:'04',t:'인체',d:'해부학 도판·골격·근육·의학 사진. 인체를 어떤 관점으로 기록했는지 보는 서랍.',
   feeds:[['wel','anatomy'],['wel','skeleton'],['wel','muscles'],['wel','anatomical figure'],['cma','anatomy'],['vam','anatomical']],
   links:[['Visible Human Project','https://www.nlm.nih.gov/research/visible/visible_human.html'],['Wellcome Collection','https://wellcomecollection.org/collections']]},
- {k:'form',n:'05',t:'조형',d:'조각·도자·추상 작품. 의도와 맥락은 원본 링크의 작품 설명과 작가 인터뷰에서 확인합니다.',
+ {k:'form',n:'05',t:'조형',d:'조각·도자·추상 작품과 Art21 작가 인터뷰. 의도와 맥락은 원본 링크의 작품 설명에서 확인합니다.',
   feeds:[['cma','sculpture'],['si','sculpture','HMSG'],['cma','abstract'],['vam','ceramic'],['vam','sculpture']],
-  links:[['Art21','https://art21.org'],['Louisiana Channel','https://channel.louisiana.dk'],['e-flux','https://www.e-flux.com'],['MoMA 컬렉션','https://www.moma.org/collection/']]},
+  links:[['Louisiana Channel','https://channel.louisiana.dk'],['MoMA 컬렉션','https://www.moma.org/collection/']]},
  {k:'fashion',n:'06',t:'패션 · 소재',d:'메트 코스튬 인스티튜트와 V&A의 의복·직물. 실루엣, 주름, 접합, 직조를 봅니다.',
   feeds:[['met','dress',8],['met','pleated',8],['vam','dress'],['vam','textile'],['vam','shoe'],['cma','textile']],
   links:[['Vogue Runway','https://www.vogue.com/fashion-shows'],['SHOWstudio','https://www.showstudio.com'],['Rick Owens','https://www.rickowens.eu'],['Issey Miyake','https://www.isseymiyake.com'],['Comme des Garçons','https://www.comme-des-garcons.com'],['Maison Margiela','https://www.maisonmargiela.com']]},
- {k:'industrial',n:'07',t:'산업디자인',d:'쿠퍼 휴잇(Smithsonian)·V&A의 의자·조명·가전·도구. 형태가 기능에 답한 방식.',
+ {k:'industrial',n:'07',t:'산업디자인',d:'Dezeen·designboom·Core77의 새 제품과 쿠퍼 휴잇(Smithsonian)·V&A의 의자·조명·도구. 형태가 기능에 답한 방식.',
   feeds:[['si','chair','CHNDM'],['si','lamp','CHNDM'],['si','radio','CHNDM'],['si','telephone','CHNDM'],['vam','chair'],['vam','lamp'],['vam','teapot'],['cma','vessel']],
-  links:[['Core77','https://www.core77.com'],['Dezeen','https://www.dezeen.com'],['designboom','https://www.designboom.com'],['Design Museum','https://designmuseum.org'],['Red Dot','https://www.red-dot.org'],['iF Design','https://ifdesign.com']]},
+  links:[['Design Museum','https://designmuseum.org'],['Red Dot','https://www.red-dot.org'],['iF Design','https://ifdesign.com']]},
  {k:'museum',n:'08',t:'미술관 · 현대미술',d:'클리블랜드 미술관·V&A 소장품과 스미스소니언 미국미술관(SAAM)·허시혼 현대미술관. 저작권이 살아 있는 현대미술 이미지는 API로 공개되지 않아 아래 링크로 봅니다.',
   feeds:[['cma','painting'],['cma','photograph'],['cma','modern'],['vam','print'],['si','painting','SAAM'],['si','sculpture','HMSG']],
-  links:[['Guggenheim','https://www.guggenheim.org/collection'],['Tate','https://www.tate.org.uk/art'],['Frieze','https://www.frieze.com'],['Artforum','https://www.artforum.com'],['Ocula','https://ocula.com']]},
+  links:[['e-flux','https://www.e-flux.com'],['Guggenheim','https://www.guggenheim.org/collection'],['Tate','https://www.tate.org.uk/art'],['Frieze','https://www.frieze.com'],['Artforum','https://www.artforum.com'],['Ocula','https://ocula.com']]},
  {k:'saved',n:'',t:'저장한 레퍼런스',d:'저장한 자료와 메모. 이 브라우저에만 저장되니 가끔 \'내보내기\'로 백업하세요.'}
 ];
-const SRC={met:'The Met',cma:'Cleveland Museum of Art',vam:'V&A',wel:'Wellcome Collection',inat:'iNaturalist',si:'Smithsonian'};
+const SRC={met:'The Met',cma:'Cleveland Museum of Art',vam:'V&A',wel:'Wellcome Collection',inat:'iNaturalist',si:'Smithsonian',web:'스튜디오·매거진'};
 
 /* ---------- 저장소 ---------- */
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -195,6 +195,13 @@ const A={
   const j=await getJ(`https://api.inaturalist.org/v1/observations?photos=true&quality_grade=research&photo_license=cc0,cc-by,cc-by-nc&order_by=votes&per_page=15&page=${page}&locale=ko&${taxon&&/^[A-Z]/.test(taxon)&&!taxon.includes(' ')?'iconic_taxa='+enc(taxon):'q='+enc(taxon)}`);
   return (j.results||[]).filter(o=>o.photos&&o.photos[0]).map(o=>{const p=o.photos[0],t=o.taxon||{};return{id:'inat-'+o.id,src:'inat',title:t.preferred_common_name||t.name,maker:t.name,date:o.observed_on,medium:o.place_guess,kind:'관찰 사진 · '+(t.iconic_taxon_name||''),img:p.url.replace('square','medium'),big:p.url.replace('square','large'),link:o.uri,lic:(p.license_code||'').toUpperCase()+' · '+(p.attribution||'')}});
  },
+ /* 스튜디오·매거진: GitHub이 매일 모아 두는 feeds.json (이미지는 원본 사이트에서 직접 불러옴) */
+ async web(cat,_,page,r){
+  if(!WEB){const j=await getJ('feeds.json?d='+today());WEB=j.items||[];WEBSRC=j.sources||{}}
+  const q=(cat||'').toLowerCase();
+  const list=view==='search'?WEB.filter(i=>(i.title+' '+i.src).toLowerCase().includes(q)):cat==='*'?WEB:WEB.filter(i=>i.cat===cat);
+  return shuffle(list,r).slice(0,40).map(i=>({id:'web-'+i.id,src:'web',srcName:i.src,title:i.title,maker:i.src,date:i.date,medium:'',kind:i.src+' 게시물',img:i.img,big:i.img,link:i.link,lic:'원본 사이트 저작권 — 미리보기만 표시, 원본에서 보기'}));
+ },
  async si(q,unit,page){
   if(!keys.si)throw new Error('키 없음');
   const qq=`${q} AND unit_code:${unit} AND online_media_type:"Images"`;
@@ -205,13 +212,14 @@ const A={
 const needsKey=s=>s==='si'&&!keys.si;
 
 /* ---------- 피드 로딩 ---------- */
+let WEB=null,WEBSRC={};
 let view='today',batch=0,busy=false,done=false,shuffleSalt='',items=[],seen=new Set(),errs={},searchQ='';
 const grid=$('#grid'),more=$('#more');
 
 function feedsFor(k,r){
- if(k==='today'){return CATS.filter(c=>c.feeds).map(c=>{const ok=c.feeds.filter(f=>!needsKey(f[0]));return ok.length?[...ok[Math.floor(r()*ok.length)],c.k]:null}).filter(Boolean)}
- if(k==='search'){return ['cma','vam','wel','inat','met','si'].filter(s=>!needsKey(s)).map(s=>[s,searchQ,s==='si'?'CHNDM':0])}
- const c=CATS.find(x=>x.k===k);const ok=c.feeds.filter(f=>!needsKey(f[0]));return shuffle(ok,r).slice(0,3);
+ if(k==='today'){return [...CATS.filter(c=>c.feeds).map(c=>{const ok=c.feeds.filter(f=>!needsKey(f[0]));return ok.length?[...ok[Math.floor(r()*ok.length)],c.k]:null}).filter(Boolean),['web','*']]}
+ if(k==='search'){return ['web','cma','vam','wel','inat','met','si'].filter(s=>!needsKey(s)).map(s=>[s,searchQ,s==='si'?'CHNDM':0])}
+ const c=CATS.find(x=>x.k===k);const ok=c.feeds.filter(f=>!needsKey(f[0]));return [['web',k],...shuffle(ok,r).slice(0,3)];
 }
 async function loadBatch(){
  if(busy||done||view==='saved')return;busy=true;more.textContent='불러오는 중…';
@@ -224,15 +232,15 @@ async function loadBatch(){
   catch(e){errs[s]=e.message;return[]}
  }));
  let fresh=[];const per=view==='today'?6:10;
- res.forEach(list=>{list.filter(x=>!seen.has(x.id)).slice(0,per).forEach(x=>{seen.add(x.id);fresh.push(x)})});
+ res.forEach((list,n)=>{const lim=fs[n][0]==='web'?per*2:per;list.filter(x=>!seen.has(x.id)).slice(0,lim).forEach(x=>{seen.add(x.id);fresh.push(x)})});
  fresh=shuffle(fresh,r);items.push(...fresh);render(fresh);
  batch++;busy=false;
  if(!fresh.length){if(view==='search'||batch>4){done=true;more.textContent=items.length?'여기까지예요.':'결과가 없어요. 아래 상태 표시를 확인해 보세요.'}else{loadBatch();return}}else more.textContent='';
- const st=Object.entries(errs).map(([s,e])=>SRC[s]+(e?' ✕':' ✓')).join('  ');
+ const st=Object.entries(errs).map(([s,e])=>SRC[s]+(e?' ✕':' ✓')+(s==='web'&&WEB?' '+WEB.length:'')).join('  ');
  const lock=['si'].filter(needsKey).map(s=>SRC[s]+' (키 필요)').join(', ');
  $('#status').textContent=st+(lock?'  ·  꺼짐: '+lock:'');
 }
-function cardHTML(x){return `<div class="card" data-id="${esc(x.id)}"><div class="ph"><img loading="lazy" alt="${esc(x.title)}" src="${esc(x.img)}"></div><button class="sv${saved[x.id]?' on':''}" aria-label="저장">${saved[x.id]?'✓':'+'}</button><div class="cap"><div class="t">${esc(x.title||'제목 없음')}</div><div class="s">${esc(SRC[x.src])}${x.date?' · '+esc(x.date):''}</div></div></div>`}
+function cardHTML(x){return `<div class="card" data-id="${esc(x.id)}"><div class="ph"><img loading="lazy" referrerpolicy="no-referrer" alt="${esc(x.title)}" src="${esc(x.img)}"></div><button class="sv${saved[x.id]?' on':''}" aria-label="저장">${saved[x.id]?'✓':'+'}</button><div class="cap"><div class="t">${esc(x.title||'제목 없음')}</div><div class="s">${esc(x.srcName||SRC[x.src])}${x.date?' · '+esc(x.date):''}</div></div></div>`}
 function render(list){
  grid.insertAdjacentHTML('beforeend',list.map(cardHTML).join(''));
  grid.querySelectorAll('img:not([data-b])').forEach(im=>{im.dataset.b=1;im.onload=()=>im.classList.add('ok');im.onerror=()=>{const c=im.closest('.card');if(c)c.remove()};if(im.complete&&im.naturalWidth)im.classList.add('ok')});
@@ -245,7 +253,7 @@ function go(k){
  const c=CATS.find(x=>x.k===k)||{n:'',t:'검색: '+searchQ,d:'키 없이 연동되는 모든 기관 + 키를 넣은 기관에서 찾은 결과.'};
  $('#hNum').textContent=c.n||(k==='saved'?String(Object.keys(saved).length):k==='today'?today().slice(5).replace('-','.'):'');
  $('#hTitle').textContent=c.t;$('#hDesc').textContent=c.d;
- $('#watch').innerHTML=c.links?'<b>직접 확인할 곳</b>'+c.links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''):'';
+ $('#watch').innerHTML=c.links?'<b>링크로만 보는 곳</b>'+c.links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''):'';
  $('#tools').style.display=k==='saved'?'none':'';
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));
  $('#status').textContent='';
@@ -282,9 +290,9 @@ function openDetail(id){
  const x=byId(id);if(!x)return;const s=saved[id];
  const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
  panel.className='panel';
- panel.innerHTML=`<div class="im"><img src="${esc(x.big||x.img)}" alt="${esc(x.title)}"></div>
+ panel.innerHTML=`<div class="im"><img referrerpolicy="no-referrer" src="${esc(x.big||x.img)}" alt="${esc(x.title)}"></div>
  <div class="info"><h2>${esc(x.title||'제목 없음')}</h2>
- <dl class="meta">${row('작가·학명',x.maker)}${row('연도',x.date)}${row('재료·장소',x.medium)}${row('분류',x.kind)}${row('출처',SRC[x.src])}${row('라이선스',x.lic)}</dl>
+ <dl class="meta">${row('작가·학명',x.maker)}${row('연도',x.date)}${row('재료·장소',x.medium)}${row('분류',x.kind)}${row('출처',x.srcName||SRC[x.src])}${row('라이선스',x.lic)}</dl>
  <div class="row"><a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener">원본에서 설명 읽기 ↗</a></div>
  <div><div class="lab">형태적 특징 — 내가 본 것</div><textarea id="nForm" placeholder="비대칭, 방사형 반복, 얇은 막이 겹침…">${esc(s&&s.form)}</textarea></div>
  <div><div class="lab">의도·맥락 — 원본·인터뷰에서 확인한 것만</div><textarea id="nIntent" placeholder="출처에 적힌 제작 의도, 맥락">${esc(s&&s.intent)}</textarea></div>
