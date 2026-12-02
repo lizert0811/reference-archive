@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reference Archive</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE: 조용한 연구 아카이브. 이미지가 주인공, 글은 작게.
+   IDEA: 박물관 수장고의 서랍 — 분야별 서랍을 열면 오늘의 표본이 놓여 있다.
+   PICTURE: 매일 바뀌는 이미지 메이슨리 그리드.
+   COLOUR/TYPE: 거의 검정 바탕, 연회색 글씨, 라임은 활성 상태와 저장에만. Pretendard.
+   LAYOUT: 좌측 고정 서랍 목록 + 큰 숫자 섹션 헤더 + 메이슨리. 모바일은 상단 가로 스크롤 목록. */
+:root{--bg:#0d0e0f;--bg2:#16181a;--bg3:#1f2225;--ink:#ecece6;--mute:#8a8d8f;--line:#2a2d30;--acc:#d3fd51}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;padding:28px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px;overflow:auto}
+.brand{font-weight:700;letter-spacing:-.01em;font-size:17px;line-height:1.2}
+.brand small{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:4px}
+.navlist{display:flex;flex-direction:column;gap:2px}
+.navlist a{display:flex;gap:12px;align-items:baseline;padding:8px 10px;border-radius:6px;text-decoration:none;color:var(--mute)}
+.navlist a .n{font-weight:200;font-size:13px;width:20px;font-variant-numeric:tabular-nums}
+.navlist a:hover{color:var(--ink);background:var(--bg2)}
+.navlist a.on{color:var(--bg);background:var(--acc)}
+.navlist hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.btn{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer;text-align:left;min-height:40px}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--acc);color:#0d0e0f;border-color:var(--acc);font-weight:600}
+main{padding:0 clamp(16px,3vw,40px) 80px}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:end;padding:44px 0 24px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.head .big{font-weight:100;font-size:clamp(64px,9vw,128px);line-height:.82;letter-spacing:-.04em;grid-row:span 2;font-variant-numeric:tabular-nums}
+.head h1{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.head p{margin:0;color:var(--mute);max-width:62ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.tools input{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:9px 12px;min-height:40px;width:min(360px,100%);font-size:16px}
+.tools input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.status{font-size:12px;color:var(--mute);margin-left:auto}
+.watch{margin:0 0 22px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.watch b{color:var(--ink);font-weight:600;margin-right:4px}
+.watch a{text-decoration:none;border-bottom:1px solid var(--line)}
+.watch a:hover{color:var(--ink);border-color:var(--acc)}
+.grid{column-width:240px;column-gap:14px}
+.card{break-inside:avoid;margin:0 0 18px;cursor:pointer;position:relative}
+.card .ph{background:var(--bg2);border-radius:4px;overflow:hidden;min-height:120px}
+.card img{display:block;width:100%;height:auto;transition:opacity .4s;opacity:0}
+.card img.ok{opacity:1}
+.card .cap{padding:7px 2px 0;font-size:12.5px;line-height:1.4}
+.card .cap .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .cap .s{color:var(--mute);font-size:11.5px;margin-top:2px}
+.card .sv{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(13,14,15,.72);color:var(--ink);cursor:pointer;opacity:0;transition:opacity .2s;font-size:16px;line-height:34px;padding:0}
+.card:hover .sv,.card .sv.on{opacity:1}
+.card .sv.on{background:var(--acc);color:#0d0e0f}
+.more{height:60px;display:grid;place-items:center;color:var(--mute);font-size:13px}
+.empty{color:var(--mute);padding:40px 0;max-width:56ch}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;z-index:20;padding:clamp(0px,3vw,40px)}
+.dlg.open{display:grid;place-items:center}
+.panel{background:var(--bg2);border-radius:8px;width:min(1180px,100%);max-height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.panel .im{background:#000;display:grid;place-items:center;min-height:360px}
+.panel .im img{max-width:100%;max-height:86vh;display:block}
+.panel .info{padding:28px;display:flex;flex-direction:column;gap:18px}
+.info h2{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.meta{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 12px;font-size:13.5px;margin:0}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+.lab{font-size:12px;color:var(--mute);margin-bottom:6px}
+textarea{width:100%;background:var(--bg3);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:72px;resize:vertical;font-size:15px}
+select{background:var(--bg3);border:1px solid var(--line);border-radius:6px;padding:8px;min-height:40px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.x{position:fixed;top:14px;right:16px;z-index:21;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg3);cursor:pointer;font-size:20px}
+.set{grid-template-columns:1fr;max-width:620px}
+.set .info input{width:100%;background:var(--bg3);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:15px}
+.note{font-size:12.5px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);cursor:pointer;font-size:13px}
+.chip.on{border-color:var(--acc);color:var(--acc)}
+@media(max-width:820px){
+ .app{grid-template-columns:1fr}
+ nav.side{position:sticky;height:auto;flex-direction:row;align-items:center;padding:10px 12px;gap:12px;z-index:5;background:var(--bg);border-right:0;border-bottom:1px solid var(--line)}
+ .brand small,.sidefoot{display:none}
+ .navlist{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+ .navlist a{white-space:nowrap}.navlist hr{display:none}
+ .panel{grid-template-columns:1fr}
+ .grid{column-width:160px;column-gap:10px}
+ .mob{display:flex!important}
+}
+.mob{display:none;gap:8px;margin:0 0 14px}
+@media(prefers-reduced-motion:reduce){.card img{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <nav class="side">
+  <div class="brand">Reference Archive<small>최수빈의 시각 연구 아카이브</small></div>
+  <div class="navlist" id="nav"></div>
+  <div class="sidefoot">
+   <button class="btn" id="bSet">설정 · API 키</button>
+   <button class="btn" id="bExp">저장 목록 내보내기</button>
+   <label class="btn" style="cursor:pointer">저장 목록 불러오기<input type="file" id="fImp" accept=".json" hidden></label>
+  </div>
+ </nav>
+ <main>
+  <header class="head"><div class="big" id="hNum"></div><h1 id="hTitle"></h1><p id="hDesc"></p></header>
+  <div class="mob"><button class="btn" id="bSet2">설정 · API 키</button><button class="btn" id="bExp2">내보내기</button></div>
+  <div class="tools" id="tools">
+   <form id="sForm" style="display:contents"><input id="q" type="search" placeholder="모든 기관에서 검색 (영문 권장: chair, pleats, skull…)"></form>
+   <button class="btn" id="bShuffle">새로 섞기</button>
+   <span class="status" id="status"></span>
+  </div>
+  <div class="watch" id="watch"></div>
+  <div class="grid" id="grid"></div>
+  <div class="more" id="more"></div>
+ </main>
+</div>
+
+<button class="x" id="xBtn" hidden aria-label="닫기">×</button>
+<div class="dlg" id="dlg"><div class="panel" id="panel"></div></div>
+
+<script>
+{
+/* ---------- 분야 설정 ---------- */
+const CATS=[
+ {k:'today',n:'',t:'오늘의 레퍼런스',d:'8개 분야에서 매일 새로 골라 온 자료. 날짜가 바뀌면 목록이 바뀌고, 아래로 내리면 계속 이어집니다.'},
+ {k:'branding',n:'01',t:'브랜딩',d:'포스터·로고·패키지·상업 인쇄물 소장품. 국내외 스튜디오 작업은 자동 수집이 불가해 아래 링크로 직접 확인합니다.',
+  feeds:[['si','poster','CHNDM'],['si','packaging','CHNDM'],['si','trademark','CHNDM'],['vam','poster'],['vam','trade card'],['cma','poster'],['cma','trademark']],
+  links:[['studio fnt','https://studiofnt.com'],['Plus X','https://plus-ex.com'],['Pentagram','https://www.pentagram.com'],['COLLINS','https://www.wearecollins.com'],['PORTO ROCHA','https://portorocha.com'],['Wolff Olins','https://www.wolffolins.com'],['Koto','https://koto.studio'],['Brand New','https://www.underconsideration.com/brandnew/']]},
+ {k:'editorial',n:'02',t:'편집 · 타이포그래피',d:'책·활자 견본·표지·타이틀 페이지. 그리드와 위계를 보는 서랍.',
+  feeds:[['vam','book design'],['vam','type specimen'],['si','book cover','CHNDM'],['si','typography','CHNDM'],['cma','book'],['vam','printed book'],['cma','calligraphy']],
+  links:[['안그라픽스','https://agbook.co.kr'],['워크룸 프레스','https://workroompress.kr'],['슬기와 민','http://sulki-min.com'],['일상의실천','https://everyday-practice.com'],['Experimental Jetset','https://www.experimentaljetset.nl'],["It's Nice That",'https://www.itsnicethat.com'],['Aisle One','https://aisleone.net'],['Slanted','https://www.slanted.de']]},
+ {k:'nature',n:'03',t:'자연',d:'연구 등급 관찰 사진과 표본. 곤충·식물·균류·연체동물처럼 구조가 드러나는 대상 위주.',
+  feeds:[['inat','Insecta'],['inat','Plantae'],['inat','Fungi'],['inat','Mollusca'],['inat','Arachnida'],['inat','Aves'],['si','insect','NMNHENTO'],['si','plant','NMNHBOTANY'],['si','shell','NMNHINV'],['wel','botanical illustration']],
+  links:[['Nikon Small World','https://www.nikonsmallworld.com'],['MorphoSource','https://www.morphosource.org'],['Biodiversity Heritage Library','https://www.biodiversitylibrary.org'],['NASA Earth Observatory','https://earthobservatory.nasa.gov'],['미국 자연사박물관','https://www.amnh.org']]},
+ {k:'human',n:'04',t:'인체',d:'해부학 도판·골격·근육·의학 사진. 인체를 어떤 관점으로 기록했는지 보는 서랍.',
+  feeds:[['wel','anatomy'],['wel','skeleton'],['wel','muscles'],['wel','anatomical figure'],['cma','anatomy'],['vam','anatomical']],
+  links:[['Visible Human Project','https://www.nlm.nih.gov/research/visible/visible_human.html'],['Wellcome Collection','https://wellcomecollection.org/collections']]},
+ {k:'form',n:'05',t:'조형',d:'조각·도자·추상 작품. 의도와 맥락은 원본 링크의 작품 설명과 작가 인터뷰에서 확인합니다.',
+  feeds:[['cma','sculpture'],['si','sculpture','HMSG'],['cma','abstract'],['vam','ceramic'],['vam','sculpture']],
+  links:[['Art21','https://art21.org'],['Louisiana Channel','https://channel.louisiana.dk'],['e-flux','https://www.e-flux.com'],['MoMA 컬렉션','https://www.moma.org/collection/']]},
+ {k:'fashion',n:'06',t:'패션 · 소재',d:'메트 코스튬 인스티튜트와 V&A의 의복·직물. 실루엣, 주름, 접합, 직조를 봅니다.',
+  feeds:[['met','dress',8],['met','pleated',8],['vam','dress'],['vam','textile'],['vam','shoe'],['cma','textile']],
+  links:[['Vogue Runway','https://www.vogue.com/fashion-shows'],['SHOWstudio','https://www.showstudio.com'],['Rick Owens','https://www.rickowens.eu'],['Issey Miyake','https://www.isseymiyake.com'],['Comme des Garçons','https://www.comme-des-garcons.com'],['Maison Margiela','https://www.maisonmargiela.com']]},
+ {k:'industrial',n:'07',t:'산업디자인',d:'쿠퍼 휴잇(Smithsonian)·V&A의 의자·조명·가전·도구. 형태가 기능에 답한 방식.',
+  feeds:[['si','chair','CHNDM'],['si','lamp','CHNDM'],['si','radio','CHNDM'],['si','telephone','CHNDM'],['vam','chair'],['vam','lamp'],['vam','teapot'],['cma','vessel']],
+  links:[['Core77','https://www.core77.com'],['Dezeen','https://www.dezeen.com'],['designboom','https://www.designboom.com'],['Design Museum','https://designmuseum.org'],['Red Dot','https://www.red-dot.org'],['iF Design','https://ifdesign.com']]},
+ {k:'museum',n:'08',t:'미술관 · 현대미술',d:'클리블랜드 미술관·V&A 소장품과 스미스소니언 미국미술관(SAAM)·허시혼 현대미술관. 저작권이 살아 있는 현대미술 이미지는 API로 공개되지 않아 아래 링크로 봅니다.',
+  feeds:[['cma','painting'],['cma','photograph'],['cma','modern'],['vam','print'],['si','painting','SAAM'],['si','sculpture','HMSG']],
+  links:[['Guggenheim','https://www.guggenheim.org/collection'],['Tate','https://www.tate.org.uk/art'],['Frieze','https://www.frieze.com'],['Artforum','https://www.artforum.com'],['Ocula','https://ocula.com']]},
+ {k:'saved',n:'',t:'저장한 레퍼런스',d:'저장한 자료와 메모. 이 브라우저에만 저장되니 가끔 \'내보내기\'로 백업하세요.'}
+];
+const SRC={met:'The Met',cma:'Cleveland Museum of Art',vam:'V&A',wel:'Wellcome Collection',inat:'iNaturalist',si:'Smithsonian'};
+
+/* ---------- 저장소 ---------- */
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let saved=LS.get('ra.saved',{}), keys=LS.get('ra.keys',{si:''}), cols=LS.get('ra.cols',['형태','색','구조','소재']);
+const persist=()=>{LS.set('ra.saved',saved);LS.set('ra.cols',cols)};
+
+/* ---------- 유틸 ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=encodeURIComponent;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const hash=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0};
+const rngOf=seed=>{let a=hash(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const shuffle=(arr,r)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const getJ=async(url,ms=15000)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}};
+
+/* ---------- 기관별 어댑터: 모두 같은 형태로 정리 ---------- */
+const A={
+ async met(q,dept,page,r){
+  const j=await getJ(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true${dept?'&departmentId='+dept:''}&q=${enc(q)}&offset=${(page-1)*20}&limit=20`);
+  const ids=shuffle(j.objectIDs||[],r),objs=[];
+  /* Met은 한꺼번에 요청하면 차단되므로 4개씩 천천히, 이미지 8개 모이면 멈춤 */
+  for(let i=0;i<ids.length&&objs.length<8;i+=4){
+   const part=await Promise.all(ids.slice(i,i+4).map(id=>getJ(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`).catch(()=>null)));
+   objs.push(...part.filter(o=>o&&o.primaryImageSmall));await new Promise(z=>setTimeout(z,250));
+  }
+  return objs.map(o=>({id:'met-'+o.objectID,src:'met',title:o.title,maker:o.artistDisplayName||o.culture,date:o.objectDate,medium:o.medium,kind:[o.department,o.classification].filter(Boolean).join(' · '),img:o.primaryImageSmall,big:o.primaryImage||o.primaryImageSmall,link:o.objectURL,lic:o.isPublicDomain?'CC0 (퍼블릭 도메인)':'권리 제한 — 원본 확인'}));
+ },
+ async cma(q,_,page){
+  const j=await getJ(`https://openaccess-api.clevelandart.org/api/artworks/?q=${enc(q)}&has_image=1&cc0=1&limit=15&skip=${(page-1)*15}`);
+  return (j.data||[]).filter(d=>d.images&&d.images.web).map(d=>({id:'cma-'+d.id,src:'cma',title:d.title,maker:(d.creators&&d.creators[0]&&d.creators[0].description)||(d.culture||[])[0],date:d.creation_date,medium:d.technique,kind:[d.department,d.type].filter(Boolean).join(' · '),img:d.images.web.url,big:(d.images.print||d.images.web).url,link:d.url,lic:'CC0'}));
+ },
+ async vam(q,_,page){
+  const j=await getJ(`https://api.vam.ac.uk/v2/objects/search?q=${enc(q)}&images_exist=1&page_size=15&page=${page}`);
+  return (j.records||[]).filter(d=>d._images&&d._images._iiif_image_base_url).map(d=>({id:'vam-'+d.systemNumber,src:'vam',title:d._primaryTitle||d.objectType,maker:d._primaryMaker&&d._primaryMaker.name,date:d._primaryDate,medium:'',kind:[d.objectType,d._primaryPlace].filter(Boolean).join(' · '),img:d._images._iiif_image_base_url+'full/600,/0/default.jpg',big:d._images._iiif_image_base_url+'full/1400,/0/default.jpg',link:`https://collections.vam.ac.uk/item/${d.systemNumber}/`,lic:'V&A 이용약관 — 비상업 개인 연구 범위'}));
+ },
+ async wel(q,_,page){
+  const j=await getJ(`https://api.wellcomecollection.org/catalogue/v2/images?query=${enc(q)}&pageSize=15&page=${page}`);
+  return (j.results||[]).filter(d=>d.thumbnail&&d.thumbnail.url).map(d=>{const b=d.thumbnail.url.replace(/\/info\.json$/,'');const l=(d.locations||[])[0];return{id:'wel-'+d.id,src:'wel',title:d.source&&d.source.title,maker:'',date:'',medium:'',kind:'Wellcome Collection 이미지',img:b+'/full/600,/0/default.jpg',big:b+'/full/1400,/0/default.jpg',link:`https://wellcomecollection.org/works/${d.source&&d.source.id}`,lic:(l&&l.license&&l.license.label)||'원본 확인'}});
+ },
+ async inat(taxon,_,page){
+  const j=await getJ(`https://api.inaturalist.org/v1/observations?photos=true&quality_grade=research&photo_license=cc0,cc-by,cc-by-nc&order_by=votes&per_page=15&page=${page}&locale=ko&${taxon&&/^[A-Z]/.test(taxon)&&!taxon.includes(' ')?'iconic_taxa='+enc(taxon):'q='+enc(taxon)}`);
+  return (j.results||[]).filter(o=>o.photos&&o.photos[0]).map(o=>{const p=o.photos[0],t=o.taxon||{};return{id:'inat-'+o.id,src:'inat',title:t.preferred_common_name||t.name,maker:t.name,date:o.observed_on,medium:o.place_guess,kind:'관찰 사진 · '+(t.iconic_taxon_name||''),img:p.url.replace('square','medium'),big:p.url.replace('square','large'),link:o.uri,lic:(p.license_code||'').toUpperCase()+' · '+(p.attribution||'')}});
+ },
+ async si(q,unit,page){
+  if(!keys.si)throw new Error('키 없음');
+  const qq=`${q} AND unit_code:${unit} AND online_media_type:"Images"`;
+  const j=await getJ(`https://api.si.edu/openaccess/api/v1.0/search?q=${enc(qq)}&rows=15&start=${(page-1)*15}&api_key=${enc(keys.si)}`);
+  return ((j.response&&j.response.rows)||[]).map(r=>{const c=r.content||{},dn=c.descriptiveNonRepeating||{},m=((dn.online_media||{}).media||[])[0],f=c.freetext||{};if(!m||!m.content)return null;const u=m.content;const ids=u.includes('ids.si.edu');return{id:'si-'+r.id,src:'si',title:r.title,maker:f.name&&f.name[0]&&f.name[0].content,date:f.date&&f.date[0]&&f.date[0].content,medium:f.physicalDescription&&f.physicalDescription[0]&&f.physicalDescription[0].content,kind:dn.data_source||unit,img:ids?u+'&max=600':(m.thumbnail||u),big:ids?u+'&max=1600':u,link:dn.record_link||dn.guid,lic:(m.usage&&m.usage.access)||'원본 확인'}}).filter(Boolean);
+ }
+};
+const needsKey=s=>s==='si'&&!keys.si;
+
+/* ---------- 피드 로딩 ---------- */
+let view='today',batch=0,busy=false,done=false,shuffleSalt='',items=[],seen=new Set(),errs={},searchQ='';
+const grid=$('#grid'),more=$('#more');
+
+function feedsFor(k,r){
+ if(k==='today'){return CATS.filter(c=>c.feeds).map(c=>{const ok=c.feeds.filter(f=>!needsKey(f[0]));return ok.length?[...ok[Math.floor(r()*ok.length)],c.k]:null}).filter(Boolean)}
+ if(k==='search'){return ['cma','vam','wel','inat','met','si'].filter(s=>!needsKey(s)).map(s=>[s,searchQ,s==='si'?'CHNDM':0])}
+ const c=CATS.find(x=>x.k===k);const ok=c.feeds.filter(f=>!needsKey(f[0]));return shuffle(ok,r).slice(0,3);
+}
+async function loadBatch(){
+ if(busy||done||view==='saved')return;busy=true;more.textContent='불러오는 중…';
+ const r=rngOf(today()+view+batch+shuffleSalt+searchQ);
+ const fs=feedsFor(view,r);
+ const res=await Promise.all(fs.map(async f=>{
+  const [s,q,arg]=f;const maxP=view==='search'?batch+1:(s==='inat'?20:s==='met'?6:8);
+  let page=view==='search'?batch+1:1+Math.floor(r()*maxP);
+  try{let out=await A[s](q,arg,page,r);if(!out.length&&page>1&&view!=='search')out=await A[s](q,arg,1,r);errs[s]=0;return out}
+  catch(e){errs[s]=e.message;return[]}
+ }));
+ let fresh=[];const per=view==='today'?6:10;
+ res.forEach(list=>{list.filter(x=>!seen.has(x.id)).slice(0,per).forEach(x=>{seen.add(x.id);fresh.push(x)})});
+ fresh=shuffle(fresh,r);items.push(...fresh);render(fresh);
+ batch++;busy=false;
+ if(!fresh.length){if(view==='search'||batch>4){done=true;more.textContent=items.length?'여기까지예요.':'결과가 없어요. 아래 상태 표시를 확인해 보세요.'}else{loadBatch();return}}else more.textContent='';
+ const st=Object.entries(errs).map(([s,e])=>SRC[s]+(e?' ✕':' ✓')).join('  ');
+ const lock=['si'].filter(needsKey).map(s=>SRC[s]+' (키 필요)').join(', ');
+ $('#status').textContent=st+(lock?'  ·  꺼짐: '+lock:'');
+}
+function cardHTML(x){return `<div class="card" data-id="${esc(x.id)}"><div class="ph"><img loading="lazy" alt="${esc(x.title)}" src="${esc(x.img)}"></div><button class="sv${saved[x.id]?' on':''}" aria-label="저장">${saved[x.id]?'✓':'+'}</button><div class="cap"><div class="t">${esc(x.title||'제목 없음')}</div><div class="s">${esc(SRC[x.src])}${x.date?' · '+esc(x.date):''}</div></div></div>`}
+function render(list){
+ grid.insertAdjacentHTML('beforeend',list.map(cardHTML).join(''));
+ grid.querySelectorAll('img:not([data-b])').forEach(im=>{im.dataset.b=1;im.onload=()=>im.classList.add('ok');im.onerror=()=>{const c=im.closest('.card');if(c)c.remove()};if(im.complete&&im.naturalWidth)im.classList.add('ok')});
+}
+const byId=id=>items.find(x=>x.id===id)||(saved[id]&&saved[id].item);
+
+/* ---------- 화면 전환 ---------- */
+function go(k){
+ view=k;batch=0;done=false;items=[];seen=new Set();errs={};grid.innerHTML='';more.textContent='';
+ const c=CATS.find(x=>x.k===k)||{n:'',t:'검색: '+searchQ,d:'키 없이 연동되는 모든 기관 + 키를 넣은 기관에서 찾은 결과.'};
+ $('#hNum').textContent=c.n||(k==='saved'?String(Object.keys(saved).length):k==='today'?today().slice(5).replace('-','.'):'');
+ $('#hTitle').textContent=c.t;$('#hDesc').textContent=c.d;
+ $('#watch').innerHTML=c.links?'<b>직접 확인할 곳</b>'+c.links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''):'';
+ $('#tools').style.display=k==='saved'?'none':'';
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));
+ $('#status').textContent='';
+ if(k==='saved')renderSaved();else loadBatch();
+ window.scrollTo(0,0);
+}
+let savedFilter='';
+function renderSaved(){
+ const all=Object.values(saved).sort((a,b)=>b.at-a.at).filter(s=>!savedFilter||(s.cols||[]).includes(savedFilter));
+ $('#watch').innerHTML=`<div class="chips"><span class="chip${savedFilter?'':' on'}" data-c="">전체</span>${cols.map(c=>`<span class="chip${savedFilter===c?' on':''}" data-c="${esc(c)}">${esc(c)}</span>`).join('')}</div>`;
+ grid.innerHTML='';items=all.map(s=>s.item);
+ if(!all.length){grid.innerHTML='';more.innerHTML='<div class="empty">아직 저장한 자료가 없어요. 이미지 위의 + 를 누르거나, 이미지를 열어 메모와 함께 저장하세요.</div>';return}
+ more.textContent='';render(items);
+}
+$('#watch').addEventListener('click',e=>{const ch=e.target.closest('.chip');if(!ch)return;savedFilter=ch.dataset.c;renderSaved()});
+
+$('#nav').innerHTML=CATS.map((c,i)=>(c.k==='saved'?'<hr>':'')+`<a href="#${c.k}" data-k="${c.k}"><span class="n">${c.n||(c.k==='today'?'◇':'＋')}</span><span>${esc(c.t)}</span></a>`).join('');
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(CATS.some(c=>c.k===k))go(k)});
+
+/* ---------- 저장 ---------- */
+function toggleSave(id){
+ if(saved[id]){delete saved[id]}else{const it=byId(id);if(!it)return;saved[id]={item:it,at:Date.now(),form:'',intent:'',cols:[]}}
+ persist();document.querySelectorAll(`.card[data-id="${CSS.escape(id)}"] .sv`).forEach(b=>{b.classList.toggle('on',!!saved[id]);b.textContent=saved[id]?'✓':'+'});
+}
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id;if(e.target.closest('.sv')){toggleSave(id);if(view==='saved')renderSaved();return}openDetail(id)});
+
+/* ---------- 상세 ---------- */
+const dlg=$('#dlg'),panel=$('#panel'),xBtn=$('#xBtn');
+function openDlg(){dlg.classList.add('open');xBtn.hidden=false;document.body.style.overflow='hidden'}
+function closeDlg(){dlg.classList.remove('open');xBtn.hidden=true;panel.className='panel';document.body.style.overflow=''}
+xBtn.onclick=closeDlg;dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+function openDetail(id){
+ const x=byId(id);if(!x)return;const s=saved[id];
+ const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
+ panel.className='panel';
+ panel.innerHTML=`<div class="im"><img src="${esc(x.big||x.img)}" alt="${esc(x.title)}"></div>
+ <div class="info"><h2>${esc(x.title||'제목 없음')}</h2>
+ <dl class="meta">${row('작가·학명',x.maker)}${row('연도',x.date)}${row('재료·장소',x.medium)}${row('분류',x.kind)}${row('출처',SRC[x.src])}${row('라이선스',x.lic)}</dl>
+ <div class="row"><a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener">원본에서 설명 읽기 ↗</a></div>
+ <div><div class="lab">형태적 특징 — 내가 본 것</div><textarea id="nForm" placeholder="비대칭, 방사형 반복, 얇은 막이 겹침…">${esc(s&&s.form)}</textarea></div>
+ <div><div class="lab">의도·맥락 — 원본·인터뷰에서 확인한 것만</div><textarea id="nIntent" placeholder="출처에 적힌 제작 의도, 맥락">${esc(s&&s.intent)}</textarea></div>
+ <div><div class="lab">컬렉션</div><div class="chips" id="cPick">${cols.map(c=>`<span class="chip${s&&(s.cols||[]).includes(c)?' on':''}" data-c="${esc(c)}">${esc(c)}</span>`).join('')}<span class="chip" id="cNew">+ 새 컬렉션</span></div></div>
+ <div class="row"><button class="btn pri" id="bSave">${s?'메모 저장':'저장하기'}</button>${s?'<button class="btn" id="bDel">저장 해제</button>':''}</div></div>`;
+ const pick=new Set(s?s.cols:[]);
+ $('#cPick').addEventListener('click',e=>{const ch=e.target.closest('.chip');if(!ch)return;
+  if(ch.id==='cNew'){const inp=document.createElement('input');inp.placeholder='이름 입력 후 Enter';inp.style.cssText='background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:16px;width:12em';ch.replaceWith(inp);inp.focus();inp.onkeydown=ev=>{if(ev.key!=='Enter')return;ev.preventDefault();const v=inp.value.trim();
+   if(v){if(!cols.includes(v)){cols.push(v);persist();const n=document.createElement('span');n.className='chip';n.dataset.c=v;n.textContent=v;inp.before(n)}pick.add(v);
+    document.querySelectorAll('#cPick .chip').forEach(c=>{if(c.dataset.c)c.classList.toggle('on',pick.has(c.dataset.c))})}
+   const nb=document.createElement('span');nb.className='chip';nb.id='cNew';nb.textContent='+ 새 컬렉션';inp.replaceWith(nb)};return}
+  const c=ch.dataset.c;pick.has(c)?pick.delete(c):pick.add(c);ch.classList.toggle('on')});
+ $('#bSave').onclick=()=>{saved[id]={item:x,at:(s&&s.at)||Date.now(),form:$('#nForm').value,intent:$('#nIntent').value,cols:[...pick]};persist();
+  document.querySelectorAll(`.card[data-id="${CSS.escape(id)}"] .sv`).forEach(b=>{b.classList.add('on');b.textContent='✓'});closeDlg();if(view==='saved')renderSaved()};
+ const del=$('#bDel');if(del)del.onclick=()=>{toggleSave(id);closeDlg();if(view==='saved')renderSaved()};
+ openDlg();
+}
+
+/* ---------- 설정 ---------- */
+function openSettings(){
+ panel.className='panel set';
+ panel.innerHTML=`<div class="info"><h2>설정 · API 키</h2>
+ <p class="note" style="margin:0">키 없이 연동: The Met, 클리블랜드 미술관, V&A, Wellcome Collection, iNaturalist. Smithsonian은 무료 키(이메일만 입력, 즉시 발급)를 붙여 넣으면 켜집니다. 키는 이 브라우저에만 저장돼요.</p>
+ <div><div class="lab">Smithsonian Open Access (쿠퍼 휴잇·자연사박물관·스미스소니언 미술관 포함) — <a href="https://api.data.gov/signup/" target="_blank" rel="noopener">api.data.gov에서 발급</a></div><input id="kSi" value="${esc(keys.si)}" autocomplete="off" spellcheck="false"></div>
+ <div class="row"><button class="btn pri" id="kSave">저장</button></div>
+ <p class="note" style="margin:0">이미지 권리: 저장·연구용으로 보는 건 괜찮지만, 다른 곳에 다시 올릴 때는 각 이미지의 라이선스(상세 화면에 표시)를 확인하세요. CC0·퍼블릭 도메인만 자유 사용 가능.</p></div>`;
+ $('#kSave').onclick=()=>{keys={si:$('#kSi').value.trim()};LS.set('ra.keys',keys);closeDlg();go(view==='search'?'today':view)};
+ openDlg();
+}
+$('#bSet').onclick=$('#bSet2').onclick=openSettings;
+
+/* ---------- 내보내기·불러오기 (자동 다운로드) ---------- */
+function exp(){const b=new Blob([JSON.stringify({saved,cols},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='reference-archive-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('#bExp').onclick=$('#bExp2').onclick=exp;
+$('#fImp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());saved={...saved,...(d.saved||{})};cols=[...new Set([...cols,...(d.cols||[])])];persist();go('saved')}catch(err){$('#status').textContent='불러오기 실패: 파일 형식 확인'}};
+
+/* ---------- 검색·섞기·무한 스크롤 ---------- */
+$('#sForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();if(!v)return;searchQ=v;history.replaceState(null,'',location.pathname);document.querySelectorAll('#nav a').forEach(a=>a.classList.remove('on'));go('search')});
+$('#bShuffle').onclick=()=>{shuffleSalt=String(Math.random());go(view)};
+new IntersectionObserver(es=>{if(es[0].isIntersecting)loadBatch()},{rootMargin:'900px'}).observe(more);
+
+const start=location.hash.slice(1);go(CATS.some(c=>c.k===start)?start:'today');
+}
+</script>
+</body>
+</html>
