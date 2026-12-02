@@ -65,12 +65,13 @@ async function allowed(u) {
         const i = line.indexOf(':'); if (i < 0) continue;
         const k = line.slice(0, i).trim().toLowerCase(), v = line.slice(i + 1).trim();
         if (k === 'user-agent') { if (sawRule) { mine = false; sawRule = false; } if (v === '*') mine = true; }
-        else if (k === 'disallow' || k === 'allow') { sawRule = true; if (mine && k === 'disallow' && v) rules.push(v.replace(/\*.*$/, '')); }
+        else if (k === 'disallow' || k === 'allow') { sawRule = true; if (mine && k === 'disallow' && v) rules.push(new RegExp('^' + v.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*'))); }
       }
     } catch {}
     robots[origin] = rules;
   }
-  return !robots[origin].some(r => r && pathname.startsWith(r));
+  const path = pathname + new URL(u).search;
+  return !robots[origin].some(r => r.test(path));
 }
 
 function parseFeed(xml, base) {
@@ -86,7 +87,7 @@ function parseFeed(xml, base) {
 
 async function findFeed(home) {
   const { text, url } = await get(home);
-  const l = [...text.matchAll(/<link[^>]+>/gi)].map(x => x[0]).find(x => /rel=["']alternate["']/i.test(x) && /(rss|atom)\+xml/i.test(x) && !/comments/i.test(x));
+  const l = [...text.matchAll(/<link[^>]+>/gi)].map(x => x[0]).find(x => /rel=["']alternate["']/i.test(x) && /(rss|atom)\+xml/i.test(x) && !/(comments|podcast)/i.test(x));
   if (l) { const h = attr(l, /href=["']([^"']+)["']/i); if (h) return abs(h, url); }
   for (const p of ['feed/', 'feed', 'rss', 'rss.xml', 'atom.xml', 'index.xml', '/feed/', '/rss.xml']) {
     try { const r = await get(new URL(p, url).href, 10000); if (/<(rss|feed|rdf:RDF)[\s>]/i.test(r.text.slice(0, 3000))) return r.url; } catch {}
@@ -126,7 +127,13 @@ for (const s of sources) {
       const feed = s.feed || await findFeed(s.home).catch(e => { st.error = 'home ' + e.message; return ''; });
       if (feed) { try { const { text, url } = await get(feed); cands = parseFeed(text, url).slice(0, 60); st.mode = 'rss'; } catch (e) { st.error = 'feed ' + e.message; } }
     }
-    if (!cands.length && s.mode !== 'rss') { cands = await sitemapUrls(s.home, s.match); st.mode = cands.length ? 'sitemap' : (st.mode || 'none'); }
+    if (s.mode !== 'rss') {
+      const sm = await sitemapUrls(s.home, s.match);
+      const known = new Set(cands.map(c => c.link));
+      for (const u of sm) if (!known.has(u.link)) cands.push(u);
+      if (sm.length) st.mode = st.mode ? st.mode + '+sitemap' : 'sitemap';
+      if (!st.mode) st.mode = 'none';
+    }
     st.found = cands.length;
     let opened = 0;
     for (const c of cands) {
