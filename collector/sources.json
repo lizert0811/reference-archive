@@ -1,11 +1,9 @@
 [
- {"id":"brandnew","name":"Brand New","cat":"branding","home":"https://www.underconsideration.com/brandnew/","mode":"rss"},
  {"id":"pentagram","name":"Pentagram","cat":"branding","home":"https://www.pentagram.com","match":"/work/"},
  {"id":"collins","name":"COLLINS","cat":"branding","home":"https://www.wearecollins.com","match":"/work/"},
  {"id":"portorocha","name":"PORTO ROCHA","cat":"branding","home":"https://portorocha.com","match":"/(work|projects?)/"},
  {"id":"wolffolins","name":"Wolff Olins","cat":"branding","home":"https://www.wolffolins.com","match":"/(work|case-stud)"},
- {"id":"koto","name":"Koto","cat":"branding","home":"https://koto.studio","match":"/work/"},
- {"id":"plusx","name":"Plus X","cat":"branding","home":"https://plus-ex.com","match":"/(work|projects?|portfolio)"},
+ {"id":"koto","name":"Koto","cat":"branding","home":"https://koto.com","match":"/projects/"},
  {"id":"studiofnt","name":"studio fnt","cat":"branding","home":"https://studiofnt.com","match":"(project|work)"},
 
  {"id":"itsnicethat","name":"It's Nice That","cat":"editorial","home":"https://www.itsnicethat.com","mode":"rss"},
