@@ -1,0 +1,31 @@
+name: collect-references
+
+on:
+  schedule:
+    - cron: '17 20 * * *'   # 매일 한국시간 새벽 5시 17분
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node collector/collect.mjs
+      - name: Commit feeds.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feeds.json
+          git diff --cached --quiet || git commit -m "Update reference feeds"
+          git push
