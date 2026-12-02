@@ -13,6 +13,7 @@ const sources = JSON.parse(await fs.readFile(new URL('./sources.json', import.me
 let db = { updated: '', sources: {}, items: [] };
 try { db = JSON.parse(await fs.readFile(OUT, 'utf8')); } catch {}
 const have = new Map((db.items || []).map(i => [i.id, i]));
+const skip = new Set(db.skip || []);   // 로고뿐이라 뺀 항목: 다시 열지 않음
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function get(url, ms = 20000) {
@@ -138,7 +139,7 @@ for (const s of sources) {
     let opened = 0;
     for (const c of cands) {
       const id = s.id + ':' + c.link;
-      if (have.has(id)) continue;
+      if (have.has(id) || skip.has(id)) continue;
       if (!c.img || !c.title) {
         if (opened >= PAGE_BUDGET) continue;
         if (!(await allowed(c.link))) continue;
@@ -151,6 +152,10 @@ for (const s of sources) {
       st.added++;
     }
   } catch (e) { st.error = e.message; }
+  // 같은 곳에서 3번 이상 반복되는 이미지는 사이트 기본 로고·대표 이미지이므로 뺀다
+  const freq = {};
+  for (const i of have.values()) if (i.src === s.name) freq[i.img] = (freq[i.img] || 0) + 1;
+  for (const [k, i] of have) if (i.src === s.name && freq[i.img] >= 3) { have.delete(k); skip.add(k); }
   // 한 곳당 최신순 상한
   const mine = [...have.values()].filter(i => i.src === s.name).sort((a, b) => (b.date || b.added).localeCompare(a.date || a.added));
   for (const old of mine.slice(PER_SOURCE_MAX)) have.delete(old.id);
@@ -161,5 +166,6 @@ for (const s of sources) {
 
 db.updated = new Date().toISOString();
 db.items = [...have.values()];
+db.skip = [...skip];
 await fs.writeFile(OUT, JSON.stringify(db));
 console.log('items', db.items.length);
