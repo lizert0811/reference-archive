@@ -1,0 +1,36 @@
+[
+ {"id":"brandnew","name":"Brand New","cat":"branding","home":"https://www.underconsideration.com/brandnew/","mode":"rss"},
+ {"id":"pentagram","name":"Pentagram","cat":"branding","home":"https://www.pentagram.com","match":"/work/"},
+ {"id":"collins","name":"COLLINS","cat":"branding","home":"https://www.wearecollins.com","match":"/work/"},
+ {"id":"portorocha","name":"PORTO ROCHA","cat":"branding","home":"https://portorocha.com","match":"/(work|projects?)/"},
+ {"id":"wolffolins","name":"Wolff Olins","cat":"branding","home":"https://www.wolffolins.com","match":"/(work|case-stud)"},
+ {"id":"koto","name":"Koto","cat":"branding","home":"https://koto.studio","match":"/work/"},
+ {"id":"plusx","name":"Plus X","cat":"branding","home":"https://plus-ex.com","match":"/(work|projects?|portfolio)"},
+ {"id":"studiofnt","name":"studio fnt","cat":"branding","home":"https://studiofnt.com","match":"(project|work)"},
+
+ {"id":"itsnicethat","name":"It's Nice That","cat":"editorial","home":"https://www.itsnicethat.com","mode":"rss"},
+ {"id":"aisleone","name":"Aisle One","cat":"editorial","home":"https://aisleone.net","mode":"rss"},
+ {"id":"slanted","name":"Slanted","cat":"editorial","home":"https://www.slanted.de","mode":"rss"},
+ {"id":"ejetset","name":"Experimental Jetset","cat":"editorial","home":"https://www.experimentaljetset.nl"},
+ {"id":"workroom","name":"워크룸 프레스","cat":"editorial","home":"https://workroompress.kr","match":"(book|product|item)"},
+ {"id":"sulkimin","name":"슬기와 민","cat":"editorial","home":"http://sulki-min.com"},
+ {"id":"everyday","name":"일상의실천","cat":"editorial","home":"https://everyday-practice.com","match":"(project|work)"},
+ {"id":"agbook","name":"안그라픽스","cat":"editorial","home":"https://agbook.co.kr","match":"(book|product|goods)"},
+
+ {"id":"nasaeo","name":"NASA Earth Observatory","cat":"nature","home":"https://earthobservatory.nasa.gov","feed":"https://earthobservatory.nasa.gov/feeds/image-of-the-day.rss","mode":"rss"},
+ {"id":"nikon","name":"Nikon Small World","cat":"nature","home":"https://www.nikonsmallworld.com","match":"/galleries/"},
+
+ {"id":"art21","name":"Art21","cat":"form","home":"https://art21.org","mode":"rss"},
+ {"id":"louisiana","name":"Louisiana Channel","cat":"form","home":"https://channel.louisiana.dk","match":"/video/"},
+
+ {"id":"showstudio","name":"SHOWstudio","cat":"fashion","home":"https://www.showstudio.com","match":"/(projects|news)/"},
+
+ {"id":"dezeen","name":"Dezeen","cat":"industrial","home":"https://www.dezeen.com/design/","feed":"https://www.dezeen.com/design/feed/","mode":"rss"},
+ {"id":"designboom","name":"designboom","cat":"industrial","home":"https://www.designboom.com/design/","mode":"rss"},
+ {"id":"core77","name":"Core77","cat":"industrial","home":"https://www.core77.com","mode":"rss"},
+ {"id":"designmuseum","name":"Design Museum","cat":"industrial","home":"https://designmuseum.org","match":"/(exhibitions|discover-design)/"},
+
+ {"id":"eflux","name":"e-flux","cat":"museum","home":"https://www.e-flux.com","mode":"rss"},
+ {"id":"frieze","name":"Frieze","cat":"museum","home":"https://www.frieze.com","mode":"rss"},
+ {"id":"ocula","name":"Ocula","cat":"museum","home":"https://ocula.com/magazine/","mode":"rss"}
+]
